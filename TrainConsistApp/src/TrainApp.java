@@ -1,44 +1,45 @@
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * UC5: Preserve Insertion Order of Bogies (LinkedHashSet)
- * Demonstrates a collection that enforces uniqueness while
- * maintaining the physical attachment sequence.
+ * UC6: Map Bogie to Capacity (HashMap)
+ * Demonstrates associating data (Value) with a specific identifier (Key).
  */
 public class TrainApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App (UC5) ===");
+        System.out.println("=== Train Consist Management App (UC6) ===");
 
-        /* * 1. Initialize LinkedHashSet
-         * This combination provides O(1) performance (like HashSet)
-         * but maintains a doubly-linked list of entries (like LinkedList).
+        /* * 1. Initialize HashMap
+         * Key: String (Bogie Type)
+         * Value: Integer (Seating/Load Capacity)
          */
-        Set<String> trainFormation = new LinkedHashSet<>();
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
-        // 2. Attach Bogies in a specific physical order
-        System.out.println("Status: Attaching bogies in sequence...");
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // 2. Map Bogies to their respective capacities using put()
+        System.out.println("Status: Mapping bogies to operational capacities...");
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair", 56);
+        bogieCapacityMap.put("First Class", 24);
+        bogieCapacityMap.put("General", 90);
 
-        // 3. Attempt to add a duplicate bogie
-        // In a real yard, you can't attach the same physical bogie twice!
-        System.out.println("Alert: Attempting to attach duplicate [Sleeper]...");
-        boolean isAdded = trainFormation.add("Sleeper");
+        // 3. Fast Lookup Example
+        // HashMap allows us to find capacity instantly without searching a list.
+        String query = "AC Chair";
+        System.out.println("Quick Lookup -> Capacity of [" + query + "]: " + bogieCapacityMap.get(query));
 
-        if (!isAdded) {
-            System.out.println("System Notification: Duplicate attachment blocked for [Sleeper].");
+        // 4. Iterate through the map using entrySet()
+        // This allows us to access both the Key and the Value simultaneously.
+        System.out.println("\n--- Train Capacity Summary ---");
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println("Bogie Type: " + entry.getKey() + " | Capacity: " + entry.getValue() + " seats");
         }
 
-        /* * 4. Display the formation
-         * Notice that unlike HashSet, the order here will be EXACTLY
-         * as they were added: Engine -> Sleeper -> Cargo -> Guard.
-         */
-        System.out.println("\n--- Final Train Formation (Ordered & Unique) ---");
-        System.out.println("Composition: " + trainFormation);
-        System.out.println("Total Bogies: " + trainFormation.size());
+        // 5. Total Capacity Calculation (Analytics)
+        int totalCapacity = 0;
+        for (int capacity : bogieCapacityMap.values()) {
+            totalCapacity += capacity;
+        }
+        System.out.println("\nTotal Passenger Capacity for the Train: " + totalCapacity);
     }
 }
