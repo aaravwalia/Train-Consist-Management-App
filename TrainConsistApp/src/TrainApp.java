@@ -1,47 +1,42 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * UC2: Add Passenger Bogies to Train (ArrayList Operations)
- * This use case demonstrates CRUD operations on the train consist.
+ * UC3: Track Unique Bogie IDs (Set – HashSet)
+ * Demonstrates how to enforce uniqueness in the railway system.
  */
 public class TrainApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App (UC2) ===");
+        System.out.println("=== Train Consist Management App (UC3) ===");
 
-        // 1. Initialize the dynamic list for passenger bogies
-        List<String> passengerBogies = new ArrayList<>();
+        // 1. Initialize a HashSet to store unique Bogie IDs
+        // HashSet does not allow duplicates and does not guarantee insertion order.
+        Set<String> bogieIDs = new HashSet<>();
 
-        // 2. Add Passenger Bogies (Create)
-        // ArrayList preserves the order: Sleeper will be index 0, First Class index 2.
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // 2. Adding Bogie IDs
+        System.out.println("Status: Registering Bogie IDs in the system...");
+        bogieIDs.add("BG101");
+        bogieIDs.add("BG102");
+        bogieIDs.add("BG103");
 
-        System.out.println("Status: Bogies attached to the engine.");
-        System.out.println("Current Consist: " + passengerBogies);
+        // 3. Intentionally adding a duplicate ID
+        // In a List, this would create a problem. In a Set, this is ignored.
+        System.out.println("Alert: Attempting to add duplicate ID [BG101]...");
+        boolean isAdded = bogieIDs.add("BG101");
 
-        // 3. Remove a Bogie (Delete)
-        // Simulating detaching a bogie for maintenance or route change
-        String removedBogie = "AC Chair";
-        passengerBogies.remove(removedBogie);
-        System.out.println("\nStatus: Detaching [" + removedBogie + "]...");
-        System.out.println("Updated Consist: " + passengerBogies);
-
-        // 4. Check for Existence (Read/Search)
-        // Checking if a specific bogie is still part of the train
-        String searchBogie = "Sleeper";
-        System.out.print("Checking availability of [" + searchBogie + "]: ");
-
-        if (passengerBogies.contains(searchBogie)) {
-            System.out.println("Found! Ready for boarding.");
-        } else {
-            System.out.println("Not Found. Please check the yard.");
+        if (!isAdded) {
+            System.out.println("System Notification: Duplicate ID detected. Entry rejected.");
         }
 
-        // 5. Final Summary
-        System.out.println("\nFinal Bogie Count: " + passengerBogies.size());
-        System.out.println("Final Train State: " + passengerBogies);
+        // 4. Display the Final Set of Unique IDs
+        System.out.println("\n--- Registered Unique Bogie IDs ---");
+        System.out.println("Total Unique IDs: " + bogieIDs.size());
+        System.out.println("Bogie ID List: " + bogieIDs);
+
+        /* * Note: You might notice the IDs appear in a different order
+         * than they were added. This is the "Unordered Storage"
+         * characteristic of HashSet.
+         */
     }
 }
