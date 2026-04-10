@@ -1,43 +1,44 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
- * UC4: Maintain Ordered Bogie IDs (LinkedList)
- * Models the physical chaining of bogies where sequence matters.
+ * UC5: Preserve Insertion Order of Bogies (LinkedHashSet)
+ * Demonstrates a collection that enforces uniqueness while
+ * maintaining the physical attachment sequence.
  */
 public class TrainApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App (UC4) ===");
+        System.out.println("=== Train Consist Management App (UC5) ===");
 
-        // 1. Initialize the LinkedList
-        // Unlike ArrayList, LinkedList is better for frequent insertions at the ends.
-        LinkedList<String> trainConsist = new LinkedList<>();
+        /* * 1. Initialize LinkedHashSet
+         * This combination provides O(1) performance (like HashSet)
+         * but maintains a doubly-linked list of entries (like LinkedList).
+         */
+        Set<String> trainFormation = new LinkedHashSet<>();
 
-        // 2. Add Bogies to the train (Order Preservation)
-        System.out.println("Status: Building the train sequence...");
-        trainConsist.add("Engine");   // Position 0
-        trainConsist.add("Sleeper");  // Position 1
-        trainConsist.add("AC");       // Position 2
-        trainConsist.add("Cargo");    // Position 3
-        trainConsist.add("Guard");    // Position 4
+        // 2. Attach Bogies in a specific physical order
+        System.out.println("Status: Attaching bogies in sequence...");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("Initial Sequence: " + trainConsist);
+        // 3. Attempt to add a duplicate bogie
+        // In a real yard, you can't attach the same physical bogie twice!
+        System.out.println("Alert: Attempting to attach duplicate [Sleeper]...");
+        boolean isAdded = trainFormation.add("Sleeper");
 
-        // 3. Insert a Pantry Car at position 2 (Middle Insertion)
-        // LinkedList handles this by changing references of adjacent nodes.
-        System.out.println("\nStatus: Inserting [Pantry Car] for long-distance service...");
-        trainConsist.add(2, "Pantry Car");
-        System.out.println("After Insertion: " + trainConsist);
+        if (!isAdded) {
+            System.out.println("System Notification: Duplicate attachment blocked for [Sleeper].");
+        }
 
-        // 4. Detach Bogies (Head and Tail operations)
-        // removeFirst() and removeLast() are unique to LinkedList/Deque.
-        System.out.println("\nStatus: Detaching Engine and Guard Coach for maintenance...");
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        // 5. Display the final ordered train consist
-        System.out.println("\n--- Final Ordered Train Consist ---");
-        System.out.println("Current Bogies: " + trainConsist);
-        System.out.println("Total Count: " + trainConsist.size());
+        /* * 4. Display the formation
+         * Notice that unlike HashSet, the order here will be EXACTLY
+         * as they were added: Engine -> Sleeper -> Cargo -> Guard.
+         */
+        System.out.println("\n--- Final Train Formation (Ordered & Unique) ---");
+        System.out.println("Composition: " + trainFormation);
+        System.out.println("Total Bogies: " + trainFormation.size());
     }
 }
