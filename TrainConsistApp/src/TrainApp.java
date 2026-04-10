@@ -1,42 +1,43 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 /**
- * UC3: Track Unique Bogie IDs (Set – HashSet)
- * Demonstrates how to enforce uniqueness in the railway system.
+ * UC4: Maintain Ordered Bogie IDs (LinkedList)
+ * Models the physical chaining of bogies where sequence matters.
  */
 public class TrainApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App (UC3) ===");
+        System.out.println("=== Train Consist Management App (UC4) ===");
 
-        // 1. Initialize a HashSet to store unique Bogie IDs
-        // HashSet does not allow duplicates and does not guarantee insertion order.
-        Set<String> bogieIDs = new HashSet<>();
+        // 1. Initialize the LinkedList
+        // Unlike ArrayList, LinkedList is better for frequent insertions at the ends.
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // 2. Adding Bogie IDs
-        System.out.println("Status: Registering Bogie IDs in the system...");
-        bogieIDs.add("BG101");
-        bogieIDs.add("BG102");
-        bogieIDs.add("BG103");
+        // 2. Add Bogies to the train (Order Preservation)
+        System.out.println("Status: Building the train sequence...");
+        trainConsist.add("Engine");   // Position 0
+        trainConsist.add("Sleeper");  // Position 1
+        trainConsist.add("AC");       // Position 2
+        trainConsist.add("Cargo");    // Position 3
+        trainConsist.add("Guard");    // Position 4
 
-        // 3. Intentionally adding a duplicate ID
-        // In a List, this would create a problem. In a Set, this is ignored.
-        System.out.println("Alert: Attempting to add duplicate ID [BG101]...");
-        boolean isAdded = bogieIDs.add("BG101");
+        System.out.println("Initial Sequence: " + trainConsist);
 
-        if (!isAdded) {
-            System.out.println("System Notification: Duplicate ID detected. Entry rejected.");
-        }
+        // 3. Insert a Pantry Car at position 2 (Middle Insertion)
+        // LinkedList handles this by changing references of adjacent nodes.
+        System.out.println("\nStatus: Inserting [Pantry Car] for long-distance service...");
+        trainConsist.add(2, "Pantry Car");
+        System.out.println("After Insertion: " + trainConsist);
 
-        // 4. Display the Final Set of Unique IDs
-        System.out.println("\n--- Registered Unique Bogie IDs ---");
-        System.out.println("Total Unique IDs: " + bogieIDs.size());
-        System.out.println("Bogie ID List: " + bogieIDs);
+        // 4. Detach Bogies (Head and Tail operations)
+        // removeFirst() and removeLast() are unique to LinkedList/Deque.
+        System.out.println("\nStatus: Detaching Engine and Guard Coach for maintenance...");
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
 
-        /* * Note: You might notice the IDs appear in a different order
-         * than they were added. This is the "Unordered Storage"
-         * characteristic of HashSet.
-         */
+        // 5. Display the final ordered train consist
+        System.out.println("\n--- Final Ordered Train Consist ---");
+        System.out.println("Current Bogies: " + trainConsist);
+        System.out.println("Total Count: " + trainConsist.size());
     }
 }
