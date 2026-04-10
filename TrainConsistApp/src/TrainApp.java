@@ -1,45 +1,57 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 /**
- * UC6: Map Bogie to Capacity (HashMap)
- * Demonstrates associating data (Value) with a specific identifier (Key).
+ * UC7: Sort Bogies by Capacity (Comparator)
+ * Demonstrates custom sorting of objects based on specific attributes.
  */
+
+// 1. Create a Bogie class with fields for name and capacity
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    // Overriding toString to display bogie details clearly
+    @Override
+    public String toString() {
+        return String.format("%-12s | Capacity: %d seats", name, capacity);
+    }
+}
+
 public class TrainApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App (UC6) ===");
+        System.out.println("=== Train Consist Management App (UC7) ===");
 
-        /* * 1. Initialize HashMap
-         * Key: String (Bogie Type)
-         * Value: Integer (Seating/Load Capacity)
-         */
-        Map<String, Integer> bogieCapacityMap = new HashMap<>();
+        // 2. Create a List<Bogie> to store passenger bogie objects
+        List<Bogie> bogies = new ArrayList<>();
 
-        // 2. Map Bogies to their respective capacities using put()
-        System.out.println("Status: Mapping bogies to operational capacities...");
-        bogieCapacityMap.put("Sleeper", 72);
-        bogieCapacityMap.put("AC Chair", 56);
-        bogieCapacityMap.put("First Class", 24);
-        bogieCapacityMap.put("General", 90);
+        // 3. Add bogies with their respective capacities
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("General", 90));
 
-        // 3. Fast Lookup Example
-        // HashMap allows us to find capacity instantly without searching a list.
-        String query = "AC Chair";
-        System.out.println("Quick Lookup -> Capacity of [" + query + "]: " + bogieCapacityMap.get(query));
+        System.out.println("Status: Bogie data loaded. Preparing for capacity sorting...");
 
-        // 4. Iterate through the map using entrySet()
-        // This allows us to access both the Key and the Value simultaneously.
-        System.out.println("\n--- Train Capacity Summary ---");
-        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
-            System.out.println("Bogie Type: " + entry.getKey() + " | Capacity: " + entry.getValue() + " seats");
+        // 4. Sort the list using a Comparator (Ascending Order)
+        // Comparator.comparingInt() creates a logic to compare bogie capacities
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+
+        System.out.println("\n--- Bogies Sorted by Capacity (Low to High) ---");
+        for (Bogie b : bogies) {
+            System.out.println(b);
         }
 
-        // 5. Total Capacity Calculation (Analytics)
-        int totalCapacity = 0;
-        for (int capacity : bogieCapacityMap.values()) {
-            totalCapacity += capacity;
-        }
-        System.out.println("\nTotal Passenger Capacity for the Train: " + totalCapacity);
+        // 5. Optional: Sort in Descending Order for high-priority planning
+        System.out.println("\n--- Bogies Sorted by Capacity (High to Low) ---");
+        bogies.sort((b1, b2) -> b2.capacity - b1.capacity);
+        bogies.forEach(System.out::println);
     }
 }
